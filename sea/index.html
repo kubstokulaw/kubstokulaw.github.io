@@ -709,9 +709,21 @@ function fieldsHTML(it,idxs,ctx){
 function bindFields(root,onVal,onAcc){
   [].forEach.call(root.querySelectorAll('input[data-f]'),function(inp){
     inp.addEventListener('input',function(){onVal(inp.dataset.f,inp.value);});
-    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();
-      var all=[].slice.call(root.querySelectorAll('input[data-f]:not([readonly])')),i=all.indexOf(inp);
-      if(all[i+1]){all[i+1].focus();all[i+1].scrollIntoView({block:'center',behavior:'smooth'});}else inp.blur();}});
+    /* 한글 조합 중 Enter로 바로 다음 칸 가면 마지막 글자가 다음 칸에 딸려감 → 조합이 끝난 뒤 이동 */
+    /* ↓·Enter = 다음 칸, ↑ = 이전 칸 */
+    var cmp=false,pend=0;
+    function move(d){onVal(inp.dataset.f,inp.value);
+      var all=[].slice.call(root.querySelectorAll('input[data-f]:not([readonly])')),t=all[all.indexOf(inp)+d];
+      if(t){t.focus();var n=t.value.length;try{t.setSelectionRange(n,n);}catch(_){}t.scrollIntoView({block:'center',behavior:'smooth'});}
+      else if(d>0)inp.blur();}
+    inp.addEventListener('compositionstart',function(){cmp=true;});
+    inp.addEventListener('compositionend',function(){cmp=false;if(pend){var d=pend;pend=0;setTimeout(function(){move(d);},0);}});
+    inp.addEventListener('keydown',function(e){
+      var d=e.key==='Enter'||e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;
+      if(!d||e.shiftKey||e.altKey||e.metaKey||e.ctrlKey)return;
+      if(e.key==='Enter'&&e.repeat)return;
+      if(e.isComposing||cmp){pend=d;return;}
+      e.preventDefault();setTimeout(function(){move(d);},0);});
   });
   [].forEach.call(root.querySelectorAll('.oxs[data-f]'),function(g){
     [].forEach.call(g.querySelectorAll('button[data-ox]'),function(b){b.onclick=function(){
