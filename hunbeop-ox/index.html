@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PSAT 헌법 OX</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="헌법 OX">
+<meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
+<meta name="claude:search" content="5급 공채(국가직)와 입법고시 1차 헌법 기출 지문을 OX로 쪼개 푸는 모바일형 앱. 이어서 풀기, 회독 진도, 모름·찍음 기록, 자동 복습 대기열(틀린 지문 1일·3일 뒤 재출제, 연속 2번 맞히면 졸업), 회차별 실전 모드, 도전 100제, 단원학습, 오답노트·즐겨찾기, 시험·회차·단원 설정이 있다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F2F4F6,#101012);--card:light-dark(#fff,#1C1D21);--soft:light-dark(#F2F4F6,#26272C);--ink:light-dark(#191F28,#ECECEE);--sub:light-dark(#4E5968,#B9BCC4);--mut:light-dark(#6B7684,#9A9EA8);--line:light-dark(#E5E8EB,#2C2D33);--main:var(--ink);--mainbg:var(--ink);--onmain:light-dark(#fff,#101012);--o:light-dark(#3182F6,#5B9CFF);--x:light-dark(#F04452,#FF6B76);--obg:light-dark(#E8F3FF,#16243A);--xbg:light-dark(#FFEEF0,#3A1A1E);--ok:var(--obg);--ng:var(--xbg);--warn:light-dark(#FFF6E0,#352B12);--r:20px;--fs:18px}
+/* 디자인 B(미니멀) 2026-12-16: 회색 바탕 + 흰 카드 + 검정 버튼, 색은 O/X에만 */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);-webkit-font-smoothing:antialiased;color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+body.solid{background:var(--card)}
+.card{background:var(--card);border-radius:var(--r)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:18px 0 4px}
+header .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+header h1{font-size:19px;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.02em}
+header p{margin:0;font-size:12px;color:var(--mut);text-align:right}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:240px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:500;color:var(--mut)}
+nav button[aria-current=true]{color:var(--ink);font-weight:700}
+nav button[aria-current=true] svg{stroke-width:2.4}
+.view{display:none;padding:12px 0 calc(96px + env(safe-area-inset-bottom))}.view.on{display:block}
+.vh{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.vh h2{margin:0;font-size:20px;flex:1}
+.ib{width:44px;height:44px;border-radius:12px;color:var(--ink);flex:none;display:inline-flex;align-items:center;justify-content:center}
+#star{color:var(--mut)}#star[aria-pressed=true]{color:#F5B300}#star[aria-pressed=true] svg{fill:currentColor}
+</style>
+<header id="hdr"><div class="wrap"><h1>헌법 OX</h1><p id="hsub">불러오는 중…</p></div></header>
+<nav id="nav"><button data-v="home" aria-current="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10l8-6 8 6v10h-5v-6H9v6H4z"/></svg>학습</button><button data-v="review"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg>문제복기</button><button data-v="set"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>설정</button></nav>
+
+<style>
+.hero{padding:24px 22px 22px;display:flex;flex-direction:column}
+.hero h2{margin:0;font-size:26px;line-height:1.35;font-weight:800;letter-spacing:-.02em}
+.hero>span{font-size:15px;color:var(--mut);margin-top:4px}
+.gm{height:8px;border-radius:4px;background:var(--line);margin-top:16px;overflow:hidden}.gm i{display:block;height:100%;border-radius:4px;background:var(--ink);transition:width .3s}
+.go{margin-top:18px;height:56px;border-radius:16px;background:var(--mainbg);color:var(--onmain);font-size:17px;font-weight:700}
+.go:active,.mbtn:active,#next:active,.drill:active{transform:scale(.98)}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin:12px 0;padding:20px 22px}
+.kpi>div,.kpi>button{text-align:left;display:flex;flex-direction:column;gap:2px;padding:0}
+.kpi small{display:block;font-size:13px;color:var(--mut)}
+.kpi b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi #kd2,.kpi #kr2{font-size:12px}
+.bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ink)}
+.bar.b2 i{background:var(--mut)}
+.modes{display:flex;flex-direction:column;padding:6px 0;margin-bottom:12px}
+.modes button{display:flex;align-items:center;gap:14px;min-height:64px;padding:0 20px;text-align:left}
+.modes .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none}
+.modes .ic svg{width:20px;height:20px}
+.modes .tx{flex:1;display:flex;flex-direction:column}
+.modes b{display:block;font-size:16px}.modes span span{font-size:13px;color:var(--mut)}
+.chev{width:18px;height:18px;color:var(--mut)}
+h3{font-size:18px;margin:8px 0 2px;font-weight:800;letter-spacing:-.01em}
+.scope{font-size:13px;color:var(--mut);margin:0 0 8px}
+.ucard{padding:4px 20px}
+.units button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);min-height:56px}
+.units button:last-child{border-bottom:0}
+.units b{font-size:15px;font-weight:700}.units small{color:var(--mut);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.tr{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden;display:flex}
+.tr i{background:var(--ink)}.tr em{background:var(--x)}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.sets button{border-radius:16px;padding:12px;min-height:68px;text-align:left;background:var(--card)}
+.sets b{display:block}.sets span{font-size:12px;color:var(--mut)}
+.sets .dn{box-shadow:inset 0 0 0 2px var(--ink)}
+.note{font-size:12px;color:var(--mut);margin-top:22px;line-height:1.6}
+.exl h4{margin:18px 0 8px;font-size:15px}
+.exl .yy{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.exl .yy button{background:var(--card);border-radius:16px;padding:12px;min-height:64px;text-align:left;font-weight:700}
+.exl .yy span{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.exl .yy button.na{opacity:.4;cursor:default}
+</style>
+<main class="wrap">
+<section class="view on" id="home">
+<div class="card hero"><h2 id="goTodayT">오늘 0개 풀었어요</h2><span id="goTodayS"></span><div class="gm"><i id="goTodayB"></i></div><button class="go" id="goToday">이어서 풀기</button></div>
+<div class="kpi card">
+<div><small>1회독</small><b id="k1"></b><div class="bar"><i id="k1b"></i></div></div>
+<div><small>2회독</small><b id="k2"></b><div class="bar b2"><i id="k2b"></i></div></div>
+<button id="goDue"><small>지금 복습할 지문</small><b id="kd"></b><small id="kd2"></small></button>
+<div><small>오늘 정답률</small><b id="kr"></b><small id="kr2"></small></div>
+</div>
+<div class="modes card">
+<button id="goMock"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="tx"><b>실전 모드</b><span>회차 하나를 객관식 그대로</span></span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button id="go100"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><span class="tx"><b>도전 100제</b><span id="go100s"></span></span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<h3>단원학습</h3>
+<p class="scope" id="scope"></p>
+<div class="card ucard"><div class="units" id="units"></div></div>
+<p class="note" id="srcnote"></p>
+</section>
+
+<section class="view" id="unit">
+<div class="vh"><button class="ib" data-back aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="unitT"></h2></div>
+<p class="scope" id="unitinfo"></p>
+<div class="sets" id="sets"></div>
+</section>
+
+<section class="view" id="exams">
+<div class="vh"><button class="ib" data-back aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>실전 모드</h2></div>
+<p class="scope">회차를 고르면 원래 객관식 순서대로 나와요. 한 문제의 보기를 전부 O/X로 고르고 채점하면, 보기를 다 맞혀야 그 문제를 맞힌 걸로 쳐요.</p>
+<div class="exl" id="exl"></div>
+</section>
+
+<style>
+#quiz.on,#mock.on{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:0}
+.qtop{display:flex;align-items:center;gap:6px;padding-top:6px}
+.qtop .thin{flex:1;margin:0 4px}
+.qtop .pos{font-size:13px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qmode{font-size:12px;color:var(--mut);margin:0 0 10px;padding-left:4px}
+.thin{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.thin i{display:block;height:100%;border-radius:3px;background:var(--ink);transition:width .25s}
+.timer{height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:6px}.timer i{display:block;height:100%;background:var(--x)}
+.qbody{flex:1;padding:8px 6px 16px}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.src span{font-size:13px;font-weight:500;padding:4px 10px;border-radius:8px;background:var(--soft);color:var(--sub)}
+.src span.rv{background:var(--ink);color:var(--onmain);font-weight:700}
+.stem{font-size:14px;color:var(--mut);margin:0 0 12px;cursor:pointer}
+.stem.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.crit{font-size:14px;font-weight:600;margin:0 0 8px}
+.qt{font-size:calc(var(--fs) + 2px);line-height:1.65;font-weight:700;letter-spacing:-.02em;margin:0;word-break:keep-all}
+.exp{border-radius:18px;padding:16px 18px;margin-top:18px;background:var(--soft)}
+.exp.good{background:var(--ok)}.exp.bad{background:var(--ng)}.exp.mid{background:var(--warn)}
+.exp b{font-size:17px;font-weight:800;display:block}
+.exp.good b{color:var(--o)}.exp.bad b{color:var(--x)}
+.exp p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+.orig{margin-top:10px;font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.orig summary{cursor:pointer;font-weight:600;min-height:32px}
+.orig ol{list-style:none;padding:0;margin:8px 0 0}
+.orig li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.orig li.ans{font-weight:700}
+.dock{position:sticky;bottom:0;background:var(--card);padding:10px 0 calc(14px + env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;gap:10px}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ox button{position:relative;height:clamp(80px,20vw,104px);border-radius:20px;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .1s}
+.ox button svg{width:clamp(38px,10vw,48px);height:clamp(38px,10vw,48px);fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+.ox button:not(:disabled):active{transform:scale(.97)}
+#bo{background:var(--obg);color:var(--o)}#bx{background:var(--xbg);color:var(--x)}
+#bo.pick{background:var(--o);color:#fff}#bx.pick{background:var(--x);color:#fff}
+#bo.ans{box-shadow:inset 0 0 0 2px var(--o)}#bx.ans{box-shadow:inset 0 0 0 2px var(--x)}
+.ox button:disabled{cursor:default}
+.ox button[data-tag]::after{content:attr(data-tag);position:absolute;top:9px;right:12px;font-size:11px;font-weight:800}
+.dock.done .ox button{height:64px}.dock.done .ox button svg{width:30px;height:30px}
+.sub2{display:flex;justify-content:center;gap:6px}
+.sub2 button{font-size:14px;font-weight:500;color:var(--mut);min-height:44px;padding:0 18px;border-radius:12px}
+.after{display:flex;gap:10px}
+.after button{min-height:56px;border-radius:16px;font-weight:700;font-size:17px}
+#next{background:var(--ink);color:var(--onmain);flex:2}
+#guess,#hideB{flex:1;background:var(--soft);color:var(--sub);font-size:16px}
+#dOk .after-wrap{display:flex;gap:10px}
+.flash{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;flex:2;border-radius:20px;background:var(--obg);padding:0 20px;min-height:clamp(80px,20vw,104px);font-weight:800;font-size:18px;color:var(--o);cursor:pointer}
+.flash::before{content:"";position:absolute;inset:0;background:var(--o);opacity:.14;transform-origin:left;transform:scaleX(0)}
+.flash.run::before{animation:fill .9s linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.flash>*{position:relative}
+.flash .cd{margin-left:auto;font-size:13px;font-weight:500;color:var(--mut);white-space:nowrap}
+.flash>span:first-child{white-space:nowrap}
+#dOk #guess{min-height:clamp(80px,20vw,104px);border-radius:20px}
+</style>
+<section class="view" id="quiz">
+<div class="qtop"><button class="ib" id="qback" aria-label="그만 풀기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="thin"><i id="qbar"></i></div><span class="pos" id="qpos"></span><button class="ib" id="star" aria-pressed="false" aria-label="즐겨찾기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg></button></div>
+<p class="qmode" id="qmode"></p>
+<div class="timer hide" id="timer"><i id="tbar"></i></div>
+<div class="qbody">
+<div class="src" id="qsrc"></div>
+<p class="stem clip" id="qstem" title="눌러서 발문 전체 보기"></p>
+<p class="crit hide" id="qcrit"></p>
+<p class="qt" id="qtext"></p>
+<div class="exp hide" id="exp"><b id="eh"></b><p id="et"></p>
+<details class="orig" id="orig"><summary>원 문제 전체 보기</summary><div id="origb"></div></details></div>
+</div>
+<div class="dock">
+<div id="dAsk"><div class="ox"><button id="bo" aria-label="O"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/></svg></button><button id="bx" aria-label="X"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 11l26 26M37 11L11 37"/></svg></button></div>
+<div class="sub2" id="sub2"><button id="bm">모름</button><button id="peek" class="hide">정답 미리 보기</button></div></div>
+<div class="after hide" id="dOk"><div class="flash"><span>맞았어요 <span id="okA"></span></span><span class="cd" id="okCd"></span></div><button id="guess">찍었어</button></div>
+<div class="after hide" id="dNext"><button id="hideB">숨기기</button><button id="next">다음</button></div>
+</div>
+</section>
+
+<style>
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.mrow p{margin:0;font-size:calc(var(--fs) - 2px);line-height:1.65}
+.mrow .k{font-weight:700;margin-right:4px}
+.tg2{display:flex;gap:6px}
+.tg2 button{width:48px;height:48px;border-radius:14px;background:var(--soft);font-size:20px;font-weight:800;color:var(--mut)}
+.tg2 button.po[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#fff}
+.tg2 button.px[aria-pressed=true]{background:var(--x);border-color:var(--x);color:#fff}
+.mrow .ra{font-size:13px;color:var(--mut);display:block;margin-top:2px}.mrow .ra b{color:var(--o)}.mrow.wrong .ra b{color:var(--x)}
+.mres{border-radius:18px;padding:16px 18px;margin-top:16px}
+.mres b{display:block;font-size:17px}
+.mres ol{list-style:none;padding:0;margin:8px 0 0;font-size:14px}.mres li{padding:4px 0}.mres li.ans{font-weight:700}
+.mbtn{width:100%;min-height:56px;border-radius:16px;background:var(--ink);color:var(--onmain);font-weight:700;font-size:17px}
+</style>
+<section class="view" id="mock">
+<div class="qtop"><button class="ib" id="mback" aria-label="그만 풀기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="thin"><i id="mbar"></i></div><span class="pos" id="mpos"></span><span class="ib"></span></div>
+<div class="qbody">
+<div class="src" id="msrc"></div>
+<p class="stem" id="mstem"></p>
+<p class="crit hide" id="mcrit"></p>
+<div id="mrows"></div>
+<div id="mres"></div>
+</div>
+<div class="dock"><button class="mbtn" id="mgo">채점</button></div>
+</section>
+
+<style>
+.done{text-align:center;padding:24px 0}
+.done{background:var(--card);border-radius:var(--r);padding:36px 20px 28px;margin-top:12px}
+.done .score{font-size:56px;font-weight:800;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.done p{color:var(--mut)}
+.done button{min-height:56px;border-radius:16px;padding:0 20px;margin:6px;font-weight:700}
+.done .p{background:var(--mainbg);color:var(--onmain)}.done .s{background:var(--soft)}
+.done ul{text-align:left;font-size:14px;color:var(--mut);padding-left:18px;max-width:420px;margin:12px auto}
+</style>
+<section class="view" id="end">
+<div class="done"><div class="score" id="esc"></div><p id="emsg"></p><ul id="elist" class="hide"></ul>
+<button class="p" id="retry">이번 세트 틀린 것 다시</button><button class="s" id="toHome">학습 홈</button></div>
+</section>
+
+<style>
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{background:var(--card);border-radius:20px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:500;color:var(--sub)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--onmain);font-weight:700}
+.grp .chips button{background:var(--soft)}
+.grp .chips button[aria-pressed=true]{background:var(--ink)}
+input[type=search]{width:100%;font-size:16px;padding:14px 16px;border-radius:14px;border:0;background:var(--card);color:var(--ink);margin-bottom:10px}
+.drill{width:100%;min-height:52px;border-radius:16px;background:var(--mainbg);color:var(--onmain);font-weight:700;margin-bottom:12px}
+.list{background:var(--card);border-radius:var(--r);padding:0 18px}.list:empty{display:none}
+.list article{border-bottom:1px solid var(--line);padding:16px 0}.list article:last-child{border-bottom:0}
+.list .m{font-size:12px;color:var(--mut)}
+.list .t{margin:6px 0;font-weight:500}
+.list .a{font-size:14px}
+.list .a b.o{color:var(--o)}.list .a b.x{color:var(--x)}
+.list .bt{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.list .bt button{font-size:13px;background:var(--soft);color:var(--sub);border-radius:10px;padding:6px 12px;min-height:36px}
+.empty{color:var(--mut);padding:30px 0;text-align:center}
+.more{width:100%;min-height:52px;background:var(--card);border-radius:16px;margin-top:12px;font-weight:700}
+</style>
+<section class="view" id="review">
+<div class="chips" id="rtab"><button data-t="queue" aria-pressed="true">복습 대기</button><button data-t="recent" aria-pressed="false">최근 푼 순</button><button data-t="guess" aria-pressed="false">모름·찍음</button><button data-t="star" aria-pressed="false">즐겨찾기</button><button data-t="hidden" aria-pressed="false">숨긴 지문</button><button data-t="all" aria-pressed="false">전체 검색</button></div>
+<input type="search" id="q" placeholder="키워드 검색 (예: 탄핵, 영장, 체계정당성)">
+<button class="drill" id="drill"></button>
+<div class="list" id="list"></div>
+<button class="more hide" id="more">더 보기</button>
+</section>
+
+<style>
+.grp{background:var(--card);border-radius:var(--r);padding:18px 18px;margin-bottom:12px}
+.grp h3{font-size:16px;margin:0 0 4px;font-weight:800}
+.grp p{font-size:13px;color:var(--mut);margin:0 0 10px}
+.yrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
+.yrs label,.tg{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;background:var(--soft);border-radius:12px;padding:0 12px;cursor:pointer}
+.yrs label.na{opacity:.45;cursor:default}
+.yrs input,.tg input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--o)}
+.tgs{display:grid;gap:6px}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.danger{color:var(--x);background:var(--xbg);border-radius:12px;padding:10px 14px;min-height:44px;font-size:14px;font-weight:700}
+.cf{display:none;margin-top:10px;font-size:14px}.cf.on{display:block}
+.cf button{border-radius:8px;padding:8px 14px;margin-right:8px;min-height:40px}
+.mini{font-size:14px;background:var(--soft);border-radius:12px;padding:10px 14px;min-height:44px}
+</style>
+<section class="view" id="set">
+<div class="grp"><h3>하루 목표</h3><p>이어서 풀기 한 번에 나오는 지문 수예요. 복습할 지문이 먼저 나오고, 나머지는 덜 푼 지문으로 채워요.</p><div class="chips" id="oGoal"><button data-v="50">50</button><button data-v="100">100</button><button data-v="150">150</button><button data-v="200">200</button></div></div>
+<div class="grp"><h3>복습 규칙</h3><p>틀리거나, 모름을 누르거나, 찍었다고 표시한 지문은 복습 대기열에 들어가요. 1일 뒤에 다시 나오고, 맞히면 3일 뒤에 한 번 더 나와요. 복습에서 연속 2번 맞히면 대기열에서 빠져요. 복습일 전에 미리 맞힌 건 횟수에 안 쳐요.</p></div>
+<div class="grp"><h3>시험 및 회차</h3><p>고른 회차의 지문만 출제돼요. 흐린 회차는 아직 정답표를 못 받아서 비어 있어요.</p><div id="examset"></div></div>
+<div class="grp"><h3>단원</h3><p>이어서 풀기·도전 100제·복습에 적용돼요.</p><div class="yrs" id="unitset"></div></div>
+<div class="grp"><h3>필터</h3><p>켜 둔 조건을 모두 만족하는 지문만 나와요.</p><div class="tgs">
+<label class="tg"><input type="checkbox" id="fWrong"> 틀리거나 모른 적 있는 지문만</label>
+<label class="tg"><input type="checkbox" id="fStar"> 즐겨찾기한 지문만</label>
+<label class="tg"><input type="checkbox" id="fRate"> 내 정답률 50% 미만 지문만</label>
+<label class="tg"><input type="checkbox" id="fCase"> 판례 지문만</label>
+</div></div>
+<div class="grp"><h3>풀이 옵션</h3><div class="tgs">
+<label class="tg"><input type="checkbox" id="oAuto"> 맞히면 자동으로 다음 지문</label>
+<label class="tg"><input type="checkbox" id="oPeek"> 풀기 전에도 정답 미리 보기 허용</label>
+<label class="tg"><input type="checkbox" id="oSound"> 효과음</label>
+</div>
+<p style="margin-top:12px">지문당 제한 시간</p><div class="chips" id="oTimer"><button data-v="0">끔</button><button data-v="15">15초</button><button data-v="30">30초</button><button data-v="60">60초</button></div>
+<p>글씨 크기</p><div class="chips" id="oFont"><button data-v="16">작게</button><button data-v="18">보통</button><button data-v="20">크게</button><button data-v="23">아주 크게</button></div>
+</div>
+<div class="grp"><h3>관리</h3><div class="row2"><button class="mini" id="unhide">숨긴 지문 모두 해제</button><button class="danger" id="reset">풀이 기록 초기화</button></div>
+<div class="cf" id="cf">모든 풀이 기록과 즐겨찾기, 숨김, 복습 대기열을 지울까요? <button style="background:var(--x);color:#fff" id="cfy">지우기</button><button style="border:1px solid var(--line)" id="cfn">취소</button></div>
+<p class="note" id="stat"></p></div>
+</section>
+</main>
+
+<script>
+{
+const KEY="psat-hunbeop-ox-v3",OLD="psat-hunbeop-ox-v2";
+const H=3600e3,DAY=24*H;
+const EX=["국가직 5급","입법고시"],YEARS=[2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+let U=[],Q=[],IT=[],BYQ={};
+const defCfg=()=>({ex:{},units:[0,1,2,3,4,5,6,7],fWrong:false,fStar:false,fRate:false,fCase:false,peek:false,sound:true,timer:0,font:18,goal:100,auto:true});
+const blank=()=>({v:3,r:{},b:[],h:[],sets:{},mock:{},day:{d:"",n:0,c:0},cfg:defCfg()});
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+/* v2 -> v3 변환: 기존 기록 {c,w,l,t}를 {c,w,m,g,t,st,due,res}로. 마지막에 틀린 지문(l=0)은 복습 대기열(마지막 풀이 1일 뒤)에 넣음. v2 저장값은 지우지 않고 남겨 둠. */
+function migrate(o){
+  const s={...blank(),...o,v:3,r:{}};
+  s.cfg={...defCfg(),...(o.cfg||{})};
+  s.mock=o.mock||{};s.day={d:"",n:0,c:0};
+  for(const [id,x] of Object.entries(o.r||{})){
+    s.r[id]={c:x.c||0,w:x.w||0,m:0,g:0,t:x.t||0,st:0,due:x.l===0?(x.t||Date.now())+DAY:0,res:x.l===0?"x":"o"};
+  }
+  return s;
+}
+let S=blank();
+try{
+  const s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s){S={...blank(),...s};S.cfg={...defCfg(),...(s.cfg||{})}}
+  else{const o=JSON.parse(localStorage.getItem(OLD)||"null");if(o){S=migrate(o);localStorage.setItem(KEY,JSON.stringify(S))}}
+}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const CIRC="①②③④⑤";
+const qlabel=q=>`${q.y} ${q.e}${q.b?" "+q.b+"책형":""} 문${q.n}`;
+const label=it=>qlabel(Q[it.q])+" "+it.k;
+const rec=it=>S.r[it.id];
+const tries=it=>{const r=rec(it);return r?r.c+r.w+r.m+r.g:0};
+const inQ=it=>{const r=rec(it);return !!(r&&r.due)};
+const isDue=(it,now=Date.now())=>{const r=rec(it);return !!(r&&r.due&&r.due<=now)};
+const isB=it=>S.b.includes(it.id),isH=it=>S.h.includes(it.id);
+const exOn=(e,y)=>S.cfg.ex[e+y]!==false;
+const avail={};
+function dayRoll(){const d=today();if(S.day.d!==d)S.day={d,n:0,c:0}}
+
+function scoped(opts={}){
+  const c=S.cfg;
+  return IT.filter(it=>{const q=Q[it.q];
+    if(isH(it)||!exOn(q.e,q.y))return false;
+    if(!opts.ignoreUnit&&!c.units.includes(q.u))return false;
+    const r=rec(it);
+    if(c.fWrong&&!(r&&r.w+r.m+r.g>0))return false;
+    if(c.fStar&&!isB(it))return false;
+    if(c.fRate&&!(r&&r.c/(r.c+r.w+r.m+r.g)<.5))return false;
+    if(c.fCase&&!it.p)return false;
+    return true})
+}
+
+/* 기록: res = o 맞음, x 틀림, m 모름·시간초과, g 찍어서 맞힘 */
+function record(it,res){
+  const now=Date.now();dayRoll();
+  const r=S.r[it.id]||{c:0,w:0,m:0,g:0,t:0,st:0,due:0,res:""};
+  if(res==="o"){
+    r.c++;
+    if(r.due&&now>=r.due-2*H){r.st++;if(r.st>=2){r.due=0;r.st=0}else r.due=now+3*DAY}
+  }else{
+    r[res==="x"?"w":res]++;r.st=0;r.due=now+DAY;
+  }
+  r.t=now;r.res=res;S.r[it.id]=r;
+  S.day.n++;if(res==="o")S.day.c++;
+  save();
+}
+
+let set=[],pos=0,got=0,answered=false,setWrong=[],cur="home",mode="",setKey=null,tmr=null,tEnd=0,retView="home",snap=null,autoT=null;
+const FULL=["quiz","mock"];
+function show(v){
+  cur=v;document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id===v));
+  const full=FULL.includes(v),sub=["unit","exams","end"].includes(v);
+  document.body.classList.toggle("solid",full);
+  $("hdr").classList.toggle("hide",full||sub);$("nav").classList.toggle("hide",full||sub);
+  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));
+  if(v!=="quiz"){stopT();clearAuto()}
+  if(v==="home")renderHome();if(v==="review")renderReview();if(v==="set")renderSet();if(v==="exams")renderExams();
+  head();window.scrollTo(0,0);
+}
+function head(){
+  const done=IT.filter(it=>rec(it)).length;
+  $("hsub").textContent=`기출 ${IT.length.toLocaleString()} · 푼 지문 ${done.toLocaleString()}`;
+}
+function freshPick(pool,n){
+  const g={};pool.forEach(it=>{const t=tries(it);(g[t]=g[t]||[]).push(it)});
+  return Object.keys(g).map(Number).sort((a,b)=>a-b).flatMap(t=>shuf(g[t])).slice(0,n);
+}
+function todayList(){
+  dayRoll();
+  const sc=scoped(),now=Date.now();
+  const due=shuf(sc.filter(it=>isDue(it,now)));
+  const left=Math.max(S.cfg.goal-S.day.n,20);
+  const d=due.slice(0,left);
+  const fresh=freshPick(sc.filter(it=>!inQ(it)),left-d.length);
+  return {due,list:shuf([...d,...fresh])};
+}
+function renderHome(){
+  dayRoll();
+  const sc=scoped(),now=Date.now(),N=sc.length||1;
+  const due=sc.filter(it=>isDue(it,now)).length,qn=sc.filter(inQ).length;
+  const g=S.cfg.goal,n=S.day.n;
+  $("goTodayT").textContent=n>=g?`오늘 목표 달성했어요`:n?`오늘 ${n}개 풀었어요`:`오늘 첫 지문 풀어볼까요`;
+  $("goTodayS").textContent=n>=g?`${g}개 완료 · 눌러서 20지문 더`:`목표 ${g}개 · 복습 ${due}개 먼저`;
+  $("goTodayB").style.width=Math.min(100,n/g*100)+"%";
+  const one=sc.filter(it=>tries(it)>=1).length,two=sc.filter(it=>tries(it)>=2).length;
+  $("k1").textContent=Math.floor(one/N*100)+"%";$("k1b").style.width=one/N*100+"%";
+  $("k2").textContent=Math.floor(two/N*100)+"%";$("k2b").style.width=two/N*100+"%";
+  $("kd").textContent=due;$("kd2").textContent=`대기열 전체 ${qn}개`;
+  $("kr").textContent=S.day.n?Math.round(S.day.c/S.day.n*100)+"%":"–";$("kr2").textContent=S.day.n?`${S.day.n}지문 중 ${S.day.c}개`:"오늘 아직 안 풂";
+  $("go100s").textContent="범위 "+sc.length.toLocaleString()+"지문 중 무작위";
+  const on=EX.map(e=>e+" "+YEARS.filter(y=>avail[e+y]&&exOn(e,y)).length+"회").join(" · ");
+  $("scope").textContent="범위: "+on+(S.cfg.fWrong||S.cfg.fStar||S.cfg.fRate||S.cfg.fCase?" · 필터 켜짐":"");
+  const all=scoped({ignoreUnit:true});
+  $("units").innerHTML=U.map((u,i)=>{
+    const l=all.filter(it=>Q[it.q].u===i),t=l.length||1;
+    const ng=l.filter(inQ).length,ok=l.filter(it=>rec(it)&&!inQ(it)).length;
+    return `<button data-u="${i}"><b>${esc(u)}</b><small>${ok+ng}/${l.length} · 복습 ${ng}</small><span class="tr"><i style="width:${ok/t*100}%"></i><em style="width:${ng/t*100}%"></em></span></button>`}).join("");
+}
+const SET=20;
+function unitSets(u){return scoped({ignoreUnit:true}).filter(it=>Q[it.q].u===u).sort((a,b)=>a.id<b.id?-1:1)}
+let curUnit=0;
+function openUnit(u){
+  curUnit=u;const l=unitSets(u),n=Math.ceil(l.length/SET);
+  $("unitT").textContent=U[u];
+  $("unitinfo").textContent=`${l.length}지문 · ${n}세트 · 세트당 ${SET}지문. 시험·회차 설정과 필터가 적용돼요.`;
+  $("sets").innerHTML=Array.from({length:n},(_,i)=>{const k="u"+u+"-"+i,b=S.sets[k];const part=l.slice(i*SET,i*SET+SET);const d=part.filter(it=>rec(it)).length;
+    return `<button data-s="${i}" class="${b!=null?"dn":""}"><b>세트 ${i+1}</b><span>${b!=null?"최고 "+b+"/"+part.length:d+"/"+part.length+" 풂"}</span></button>`}).join("")||'<p class="empty">이 범위엔 지문이 없어요.</p>';
+  $("sets").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.s;retView="unit";start(l.slice(i*SET,i*SET+SET),U[u]+" 세트 "+(i+1),"u"+u+"-"+i,false)};
+  show("unit");
+}
+function start(list,title,key=null,shuffle=true){
+  if(!list.length)return;
+  set=shuffle?shuf(list):list.slice();pos=0;got=0;setWrong=[];setKey=key;mode=title;
+  show("quiz");renderQ();
+}
+function stopT(){if(tmr){cancelAnimationFrame(tmr);tmr=null}}
+function clearAuto(){if(autoT){clearInterval(autoT);autoT=null}}
+function runT(){
+  const s=S.cfg.timer;$("timer").classList.toggle("hide",!s);if(!s)return;
+  tEnd=performance.now()+s*1000;
+  const tick=()=>{const left=tEnd-performance.now();$("tbar").style.width=Math.max(0,left/(s*1000)*100)+"%";
+    if(left<=0){tmr=null;if(!answered)answer("m",true);return}tmr=requestAnimationFrame(tick)};
+  stopT();tmr=requestAnimationFrame(tick);
+}
+/* ask: O/X 고르기 / ok: 맞힘 자동넘김 / next: 결과 — O/X 버튼은 남겨서 정답·내 답 표시 */
+function dock(w){
+  $("dAsk").classList.toggle("hide",w==="ok");$("dOk").classList.toggle("hide",w!=="ok");$("dNext").classList.toggle("hide",w!=="next");
+  $("sub2").classList.toggle("hide",w!=="ask");document.querySelector("#quiz .dock").classList.toggle("done",w==="next");
+  ["bo","bx"].forEach(id=>$(id).disabled=w!=="ask");
+  if(w==="ask")markOX(null,null);
+}
+function markOX(pick,ans){
+  [["bo",true],["bx",false]].forEach(([id,v])=>{const b=$(id);
+    b.classList.toggle("pick",pick===v);b.classList.toggle("ans",ans===v);
+    const t=ans===v?"정답":pick===v?"내 답":"";if(t)b.dataset.tag=t;else delete b.dataset.tag});
+}
+function renderQ(){
+  const it=set[pos],q=Q[it.q];answered=false;clearAuto();
+  $("qpos").textContent=`${pos+1}/${set.length}`;$("qmode").textContent=mode;
+  $("qbar").style.width=(pos/set.length*100)+"%";
+  $("qsrc").innerHTML=`<span>${esc(qlabel(q))}</span><span>${esc(U[q.u])}</span>`+(inQ(it)?'<span class="rv">복습</span>':"");
+  $("qstem").textContent="발문: "+q.s;$("qstem").classList.add("clip");
+  $("qcrit").classList.toggle("hide",!q.c);$("qcrit").textContent=q.c?"판단: "+q.c:"";
+  $("qtext").textContent=(/[①-⑤]/.test(it.k)?it.k+" ":it.k+". ")+it.t;
+  $("star").setAttribute("aria-pressed",isB(it));
+  $("exp").className="exp hide";$("orig").open=false;
+  $("peek").classList.toggle("hide",!S.cfg.peek);
+  dock("ask");runT();window.scrollTo(0,0);
+}
+function origHTML(it){
+  const q=Q[it.q],combo=!/[①-⑤]/.test(it.k);
+  let h="";
+  if(combo){const sib=BYQ[it.q];h+='<ol>'+sib.map(x=>`<li class="${x.id===it.id?"ans":""}">${esc(x.k)}. ${esc(x.t)} <b>(${x.a?"O":"X"})</b></li>`).join("")+'</ol>'}
+  h+='<ol>'+q.o.map((o,i)=>`<li class="${i+1===q.a?"ans":""}">${CIRC[i]||i+1} ${esc(o)}${i+1===q.a?" ✓":""}</li>`).join("")+'</ol>';
+  return `<p style="margin:6px 0 0">${esc(q.s)}</p>`+h;
+}
+let actx=null;
+function beep(ok){if(!S.cfg.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=ok?880:220;o.type=ok?"sine":"square";g.gain.setValueAtTime(.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.18);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.2)}catch(e){}}
+function reveal(it,cls,head,open){
+  const q=Q[it.q];
+  $("exp").className="exp "+cls;$("eh").textContent=head;
+  $("et").textContent="출처 "+label(it)+" · 원 문제 정답 "+(CIRC[q.a-1]||q.a);
+  $("origb").innerHTML=origHTML(it);$("orig").open=!!open;
+}
+/* o: true(O) / false(X) / "m"(모름) */
+function answer(o,timeout=false){
+  if(answered)return;answered=true;stopT();
+  const it=set[pos],ans=it.a?"O":"X";
+  if(o==="m"){
+    record(it,"m");setWrong.push(it);beep(false);
+    reveal(it,"mid",(timeout?"시간 초과":"모름")+" · 정답 "+ans+" · 복습 대기열에 넣었어요",true);
+    $("next").textContent=pos+1<set.length?"다음":"결과 보기";dock("next");markOX(null,it.a);$("next").focus();return;
+  }
+  const ok=o===it.a;
+  snap={r:S.r[it.id]?{...S.r[it.id]}:null,day:{...S.day}};
+  record(it,ok?"o":"x");beep(ok);
+  if(ok){
+    got++;$("okA").textContent=ans;
+    if(S.cfg.auto){
+      let n=3;$("okCd").textContent="누르면 바로 다음";dock("ok");const f=$("dOk").querySelector(".flash");f.classList.remove("run");void f.offsetWidth;f.classList.add("run");
+      autoT=setInterval(()=>{n--;if(n<=0){clearAuto();next()}},300);
+    }else{reveal(it,"good","맞았어요 · 정답 "+ans,false);$("okCd").textContent="";dock("ok");
+      $("dOk").classList.add("hide");$("next").textContent=pos+1<set.length?"다음":"결과 보기";dock("next");markOX(o,it.a)}
+  }else{
+    setWrong.push(it);
+    reveal(it,"bad","틀렸어요 · 정답은 "+ans,true);
+    $("next").textContent=pos+1<set.length?"다음":"결과 보기";dock("next");markOX(o,it.a);$("next").focus();
+  }
+}
+function markGuess(){
+  const it=set[pos];clearAuto();
+  if(snap.r)S.r[it.id]=snap.r;else delete S.r[it.id];
+  S.day=snap.day;
+  record(it,"g");got--;setWrong.push(it);
+  reveal(it,"mid","찍어서 맞힘 · 정답 "+(it.a?"O":"X")+" · 복습 대기열에 넣었어요",true);
+  $("next").textContent=pos+1<set.length?"다음":"결과 보기";dock("next");markOX(it.a,it.a);
+}
+function next(){
+  if(!answered)return;clearAuto();
+  if(pos+1<set.length){pos++;renderQ();return}
+  if(setKey){const p=S.sets[setKey];if(p==null||got>p)S.sets[setKey]=got;save()}
+  $("esc").textContent=got+" / "+set.length;
+  const p=got/set.length;
+  $("emsg").textContent=p===1?"전부 확실하게 맞혔어요.":`틀리거나 모른 ${setWrong.length}지문은 복습 대기열에 들어갔어요. 내일 이어서 풀기에 다시 나와요.`;
+  $("elist").classList.add("hide");
+  $("retry").classList.toggle("hide",!setWrong.length);$("retry").textContent="이번 세트 틀린 것 다시";
+  $("retry").onclick=()=>start(setWrong.slice(),"이번 세트 오답",null,false);
+  show("end");
+}
+function quitQuiz(){clearAuto();stopT();if(retView==="unit")openUnit(curUnit);else show(retView==="review"?"review":retView==="exams"?"exams":"home")}
+
+/* 실전 모드 */
+let mq=[],mi=0,mPick={},mGraded=false,mOk=0,mWrongN=[],mKey="";
+function renderExams(){
+  $("exl").innerHTML=EX.map(e=>`<h4>${e}</h4><div class="yy">`+YEARS.map(y=>{const a=avail[e+y],k=e+y,b=S.mock[k];
+    return `<button data-k="${k}" class="${a?"":"na"}" ${a?"":"disabled"}>${y}<span>${a?(b!=null?"최고 "+b+"점":"안 풂"):"정답표 없음"}</span></button>`}).join("")+'</div>').join("");
+}
+function startMock(e,y){
+  mq=Q.map((q,i)=>i).filter(i=>Q[i].e===e&&Q[i].y===y&&BYQ[i]&&BYQ[i].length).sort((a,b)=>Q[a].n-Q[b].n);
+  if(!mq.length)return;
+  mi=0;mOk=0;mWrongN=[];mKey=e+y;retView="exams";show("mock");renderM();
+}
+function renderM(){
+  const qi=mq[mi],q=Q[qi],items=BYQ[qi];mPick={};mGraded=false;
+  $("mpos").textContent=`${mi+1}/${mq.length}`;$("mbar").style.width=(mi/mq.length*100)+"%";
+  $("msrc").innerHTML=`<span>${esc(qlabel(q))}</span><span>${esc(U[q.u])}</span>`;
+  $("mstem").textContent=q.s;
+  $("mcrit").classList.toggle("hide",!q.c);$("mcrit").textContent=q.c?"판단: "+q.c:"";
+  $("mrows").innerHTML=items.map((it,j)=>`<div class="mrow" data-j="${j}"><p><span class="k">${esc(it.k)}</span>${esc(it.t)}</p><div class="tg2"><button class="po" data-j="${j}" data-v="1" aria-pressed="false" aria-label="${esc(it.k)} O">O</button><button class="px" data-j="${j}" data-v="0" aria-pressed="false" aria-label="${esc(it.k)} X">X</button></div></div>`).join("");
+  $("mres").innerHTML="";$("mgo").textContent="채점";window.scrollTo(0,0);
+}
+function gradeM(){
+  const qi=mq[mi],q=Q[qi],items=BYQ[qi];let all=true;
+  items.forEach((it,j)=>{const p=mPick[j];const row=$("mrows").children[j];
+    if(p==null){record(it,"m");all=false;row.classList.add("wrong")}
+    else{const ok=(p===1)===it.a;record(it,ok?"o":"x");if(!ok)all=false;row.classList.add(ok?"right":"wrong")}
+    row.querySelector("p").insertAdjacentHTML("beforeend",`<span class="ra">정답 ${it.a?"O":"X"} · <b>${row.classList.contains("right")?"맞음":p==null?"안 고름":"틀림"}</b></span>`);
+    row.querySelectorAll("button").forEach(b=>b.disabled=true)});
+  if(all)mOk++;else mWrongN.push(q.n);
+  beep(all);
+  $("mres").innerHTML=`<div class="mres ${all?"exp good":"exp bad"}"><b>${all?"이 문제 맞힘":"이 문제 틀림"} · 원래 정답 ${CIRC[q.a-1]||q.a}</b><ol>${q.o.map((o,i)=>`<li class="${i+1===q.a?"ans":""}">${CIRC[i]||i+1} ${esc(o)}${i+1===q.a?" ✓":""}</li>`).join("")}</ol></div>`;
+  mGraded=true;$("mgo").textContent=mi+1<mq.length?"다음 문제":"결과 보기";
+}
+function endMock(){
+  const sc=Math.round(mOk/mq.length*100);const p=S.mock[mKey];if(p==null||sc>p)S.mock[mKey]=sc;save();
+  $("esc").textContent=sc+"점";
+  $("emsg").textContent=`${mq.length}문제 중 ${mOk}문제 맞힘 · ${sc>=60?"과락선(60점) 통과":"과락선(60점) 아래"}. 틀린 보기는 복습 대기열에 들어갔어요.`;
+  $("elist").innerHTML=mWrongN.length?`<li>틀린 문제: 문${mWrongN.join(", 문")}</li>`:"";$("elist").classList.toggle("hide",!mWrongN.length);
+  $("retry").classList.remove("hide");$("retry").textContent="다른 회차 풀기";$("retry").onclick=()=>show("exams");
+  show("end");
+}
+
+/* 문제복기 */
+let rt="queue",shown=60;
+const fmtDue=r=>{const d=r.due-Date.now();return d<=0?"지금 복습":Math.ceil(d/DAY)+"일 뒤 복습"};
+function revList(){
+  const k=$("q").value.trim();let l;
+  if(rt==="queue")l=IT.filter(it=>!isH(it)&&inQ(it)).sort((a,b)=>rec(a).due-rec(b).due);
+  else if(rt==="recent")l=IT.filter(it=>rec(it)).sort((a,b)=>rec(b).t-rec(a).t);
+  else if(rt==="guess")l=IT.filter(it=>rec(it)&&(rec(it).m+rec(it).g)>0).sort((a,b)=>rec(b).t-rec(a).t);
+  else if(rt==="star")l=IT.filter(isB);
+  else if(rt==="hidden")l=IT.filter(isH);
+  else l=IT.slice();
+  if(k)l=l.filter(it=>(it.t+Q[it.q].s).includes(k));
+  return l;
+}
+function renderReview(reset=true){
+  if(reset)shown=60;
+  document.querySelectorAll("#rtab button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===rt));
+  const l=revList();
+  $("drill").classList.toggle("hide",!l.length||rt==="hidden"||rt==="all"&&!$("q").value.trim());
+  $("drill").textContent="이 "+l.length.toLocaleString()+"지문 풀기";
+  if(!l.length){$("list").innerHTML=`<p class="empty">${{queue:"복습할 지문이 없어요. 틀리거나 모름·찍었어를 누른 지문이 여기 쌓여요.",recent:"아직 푼 지문이 없어요.",guess:"모름이나 찍었어를 누른 지문이 없어요.",star:"즐겨찾기한 지문이 없어요. 풀이 화면의 ★를 눌러 추가하세요.",hidden:"숨긴 지문이 없어요.",all:"검색 결과가 없어요."}[rt]}</p>`;$("more").classList.add("hide");return}
+  $("list").innerHTML=l.slice(0,shown).map(it=>{const r=rec(it);
+    return `<article><div class="m">${esc(label(it))} · ${esc(U[Q[it.q].u])}${r?` · 맞힘 ${r.c} / 틀림 ${r.w} / 모름 ${r.m} / 찍음 ${r.g}`:""}${r&&r.due?" · "+fmtDue(r)+(r.st?" (1번 맞힘)":""):""}</div><div class="t">${esc(it.t)}</div><div class="a">정답 <b class="${it.a?"o":"x"}">${it.a?"O":"X"}</b>${Q[it.q].c?" · 판단: "+esc(Q[it.q].c):""}</div><div class="bt"><button data-b="${it.id}">${isB(it)?"★ 해제":"☆ 즐겨찾기"}</button>${rt==="queue"?`<button data-ok="${it.id}">외웠음 (대기열에서 빼기)</button>`:""}${rt==="hidden"?`<button data-h="${it.id}">숨김 해제</button>`:`<button data-h="${it.id}">숨기기</button>`}</div></article>`}).join("");
+  $("more").classList.toggle("hide",l.length<=shown);
+}
+/* 설정 */
+function renderSet(){
+  const c=S.cfg;
+  $("examset").innerHTML=EX.map(e=>`<p style="margin:8px 0 6px;font-weight:600;color:var(--ink)">${e}</p><div class="yrs">`+YEARS.map(y=>{const a=avail[e+y];return `<label class="${a?"":"na"}"><input type="checkbox" data-ex="${e+y}" ${a&&exOn(e,y)?"checked":""} ${a?"":"disabled"}>${y}</label>`}).join("")+'</div>').join("");
+  $("unitset").innerHTML=U.map((u,i)=>`<label style="grid-column:span 2"><input type="checkbox" data-u="${i}" ${c.units.includes(i)?"checked":""}>${esc(u)}</label>`).join("");
+  ["fWrong","fStar","fRate","fCase"].forEach(k=>$(k).checked=!!c[k]);
+  $("oPeek").checked=c.peek;$("oSound").checked=c.sound;$("oAuto").checked=c.auto;
+  document.querySelectorAll("#oTimer button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===c.timer));
+  document.querySelectorAll("#oFont button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===c.font));
+  document.querySelectorAll("#oGoal button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===c.goal));
+  const rs=Object.values(S.r),cc=rs.reduce((a,r)=>a+r.c,0),all=rs.reduce((a,r)=>a+r.c+r.w+r.m+r.g,0);
+  $("stat").textContent=`푼 지문 ${rs.length.toLocaleString()}개 · 누적 정답률 ${all?Math.round(cc/all*100)+"%":"–"} · 복습 대기 ${rs.filter(r=>r.due).length} · 즐겨찾기 ${S.b.length} · 숨김 ${S.h.length}`;
+}
+function applyFont(){document.documentElement.style.setProperty("--fs",S.cfg.font+"px")}
+
+/* 이벤트 */
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)};
+document.addEventListener("click",e=>{if(e.target.closest("[data-back]"))show("home")});
+$("goToday").onclick=()=>{const {list}=todayList();retView="home";start(list,"이어서 풀기",null,false)};
+$("goDue").onclick=()=>{retView="home";start(scoped().filter(it=>isDue(it)),"복습")};
+$("go100").onclick=()=>{retView="home";start(shuf(scoped()).slice(0,100),"도전 100제")};
+$("goMock").onclick=()=>show("exams");
+$("exl").onclick=e=>{const b=e.target.closest("button[data-k]");if(!b||b.disabled)return;const k=b.dataset.k;const ex=EX.find(x=>k.startsWith(x));startMock(ex,+k.slice(ex.length))};
+$("units").onclick=e=>{const b=e.target.closest("button");if(b)openUnit(+b.dataset.u)};
+$("bo").onclick=()=>answer(true);$("bx").onclick=()=>answer(false);$("bm").onclick=()=>answer("m");
+$("guess").onclick=markGuess;
+$("dOk").querySelector(".flash").onclick=()=>{if(autoT){clearAuto();next()}};
+$("next").onclick=next;
+$("qback").onclick=quitQuiz;
+$("mback").onclick=()=>show("exams");
+$("qstem").onclick=()=>$("qstem").classList.toggle("clip");
+$("peek").onclick=()=>{const it=set[pos];reveal(it,"","미리 보기 · 정답 "+(it.a?"O":"X"),false);$("peek").classList.add("hide")};
+$("star").onclick=()=>{const it=set[pos];S.b=isB(it)?S.b.filter(x=>x!==it.id):[...S.b,it.id];save();$("star").setAttribute("aria-pressed",isB(it))};
+$("hideB").onclick=()=>{const it=set[pos];if(!isH(it))S.h.push(it.id);save();next()};
+$("toHome").onclick=()=>show("home");
+$("mrows").onclick=e=>{const b=e.target.closest("button[data-j]");if(!b||mGraded)return;const j=+b.dataset.j,v=+b.dataset.v;
+  mPick[j]=mPick[j]===v?undefined:v;if(mPick[j]===undefined)delete mPick[j];
+  b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",mPick[j]!==undefined&&+x.dataset.v===mPick[j]))};
+$("mgo").onclick=()=>{if(!mGraded){gradeM();return}if(mi+1<mq.length){mi++;renderM()}else endMock()};
+$("rtab").onclick=e=>{const b=e.target.closest("button");if(b){rt=b.dataset.t;renderReview()}};
+$("q").oninput=()=>renderReview();
+$("more").onclick=()=>{shown+=60;renderReview(false)};
+$("drill").onclick=()=>{retView="review";start(revList(),{queue:"복습 대기",recent:"최근 푼 지문",guess:"모름·찍음",star:"즐겨찾기",all:"검색 결과"}[rt],null,rt!=="recent")};
+$("list").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.b){const id=b.dataset.b;S.b=S.b.includes(id)?S.b.filter(x=>x!==id):[...S.b,id]}
+  if(b.dataset.ok&&S.r[b.dataset.ok]){S.r[b.dataset.ok].due=0;S.r[b.dataset.ok].st=0}
+  if(b.dataset.h){const id=b.dataset.h;S.h=S.h.includes(id)?S.h.filter(x=>x!==id):[...S.h,id]}
+  save();renderReview(false)};
+$("set").onchange=e=>{const t=e.target,c=S.cfg;
+  if(t.dataset.ex)c.ex[t.dataset.ex]=t.checked;
+  else if(t.dataset.u){const u=+t.dataset.u;c.units=t.checked?[...new Set([...c.units,u])]:c.units.filter(x=>x!==u)}
+  else if(["fWrong","fStar","fRate","fCase"].includes(t.id))c[t.id]=t.checked;
+  else if(t.id==="oPeek")c.peek=t.checked;else if(t.id==="oSound")c.sound=t.checked;else if(t.id==="oAuto")c.auto=t.checked;
+  save();renderSet()};
+$("oTimer").onclick=e=>{const b=e.target.closest("button");if(b){S.cfg.timer=+b.dataset.v;save();renderSet()}};
+$("oFont").onclick=e=>{const b=e.target.closest("button");if(b){S.cfg.font=+b.dataset.v;applyFont();save();renderSet()}};
+$("oGoal").onclick=e=>{const b=e.target.closest("button");if(b){S.cfg.goal=+b.dataset.v;save();renderSet()}};
+$("unhide").onclick=()=>{S.h=[];save();renderSet()};
+$("reset").onclick=()=>$("cf").classList.add("on");
+$("cfn").onclick=()=>$("cf").classList.remove("on");
+$("cfy").onclick=()=>{const c=S.cfg;S=blank();S.cfg=c;save();$("cf").classList.remove("on");renderSet();head()};
+document.addEventListener("keydown",e=>{
+  if(cur!=="quiz"||e.target.tagName==="INPUT")return;
+  const k=e.key.toLowerCase();
+  if(!answered){if(k==="o")answer(true);else if(k==="x")answer(false);else if(k==="m"||k==="/")answer("m")}
+  else if(k==="g"&&!$("dOk").classList.contains("hide"))markGuess();
+  else if(k==="enter"){e.preventDefault();next()}
+});
+applyFont();
+fetch("data.json").then(r=>r.json()).then(d=>{
+  U=d.U;Q=d.Q;
+  IT=d.I.map(([q,k,t,a,p])=>({q,k,t,a:!!a,p:!!p,id:Q[q].e.slice(0,2)+Q[q].y+"-"+Q[q].n+k}));
+  IT.forEach(it=>(BYQ[it.q]=BYQ[it.q]||[]).push(it));
+  Q.forEach(q=>avail[q.e+q.y]=true);
+  const yrs=EX.map(e=>e+" "+YEARS.filter(y=>avail[e+y]).join("·")).join(" / ");
+  $("srcnote").textContent="전 지문 기출. 객관식 문항을 지문별 OX로 나눴고, OX 정답은 공식 정답표 기준이에요. 출제 당시 기준이라 이후 판례 변경이나 법 개정은 반영되지 않았어요. 수록: "+yrs+".";
+  show("home");
+}).catch(()=>{$("hsub").textContent="문제 데이터를 불러오지 못했어요. 새로고침해 주세요."});
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+</body>
+</html>
