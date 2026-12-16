@@ -1,7 +1,7 @@
 /* 고경에서 고로까지 — 서비스 워커
    전략: 네트워크 우선 + 실패 시 캐시 (오프라인에서도 앱이 열리도록)
    앱을 수정해서 다시 올릴 때는 아래 V 값을 v2, v3 … 로 올려주세요. */
-const V = 'kugrad-v11';
+const V = 'kugrad-v12';
 const ASSETS = [
   './',
   './index.html',
@@ -24,7 +24,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => k.startsWith('kugrad-') && k !== V).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

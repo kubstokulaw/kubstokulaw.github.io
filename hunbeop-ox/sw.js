@@ -1,6 +1,6 @@
 /* PSAT 헌법 OX — 서비스 워커 (범위: /hunbeop-ox/ 만)
    전략: 네트워크 우선 + 실패 시 캐시. 다시 배포할 때마다 V 숫자를 +1 */
-const V = 'hunbeop-ox-v1';
+const V = 'hunbeop-ox-v2';
 const ASSETS = ['./', './index.html', './data.json', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
 self.addEventListener('install', e => {

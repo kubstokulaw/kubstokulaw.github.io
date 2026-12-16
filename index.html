@@ -1506,6 +1506,7 @@ function openMenu(){
     <div class="menu-i" style="cursor:default"><div class="m">화면 모드<small>자동이면 기기 설정을 따라가요</small></div>
       <span class="mini-seg">${[['auto','자동'],['light','라이트'],['dark','다크']].map(([k,l])=>`<button class="${themePref()===k?'on':''}" onclick="setTheme('${k}')">${l}</button>`).join('')}</span></div>
     <div class="menu-i" onclick="toggleLeet()"><div class="m">LEET 기능<small>켜면 위에 졸업 | LEET 전환이 생겨요</small></div><span class="set-sw ${S.profile.leet?'on':''}"></span></div>
+    <a class="menu-i" href="hunbeop-ox/" style="text-decoration:none;color:inherit"><div class="m">헌법 OX<small>PSAT 헌법 기출 OX · 같은 접근키로 기록 동기화</small></div><span class="go">›</span></a>
     <div class="menu-i" onclick="openSyncInfo()"><div class="m">동기화 상태<small>${esc(SYNC.msg||'-')}${SYNC.lastOk?' · 마지막 성공 '+new Date(SYNC.lastOk).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):''}</small></div><span class="go">›</span></div>
     <div class="menu-i" onclick="exportJSON()"><div class="m">내보내기<small>JSON 파일로 백업</small></div><span class="go">›</span></div>
     <div class="menu-i" onclick="$('imp').click()"><div class="m">불러오기<small>백업 파일로 복원</small></div><span class="go">›</span></div>
