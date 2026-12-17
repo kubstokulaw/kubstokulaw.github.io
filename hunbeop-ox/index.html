@@ -138,6 +138,8 @@ h3{font-size:18px;margin:8px 0 2px;font-weight:800;letter-spacing:-.01em}
 .exp b{font-size:17px;font-weight:800;display:block}
 .exp.good b{color:var(--o)}.exp.bad b{color:var(--x)}
 .exp p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+.exx{margin:10px 0 0!important;font-size:15px!important;color:var(--ink)!important;line-height:1.6;white-space:pre-wrap;border-top:1px solid var(--line);padding-top:10px}
+.exx small{display:block;color:var(--mut);font-size:12px;margin-top:4px}
 .orig{margin-top:10px;font-size:14px;border-top:1px solid var(--line);padding-top:10px}
 .orig summary{cursor:pointer;font-weight:600;min-height:32px}
 .orig ol{list-style:none;padding:0;margin:8px 0 0}
@@ -179,7 +181,7 @@ h3{font-size:18px;margin:8px 0 2px;font-weight:800;letter-spacing:-.01em}
 <p class="stem clip" id="qstem" title="눌러서 발문 전체 보기"></p>
 <p class="crit hide" id="qcrit"></p>
 <p class="qt" id="qtext"></p>
-<div class="exp hide" id="exp"><b id="eh"></b><p id="et"></p>
+<div class="exp hide" id="exp"><b id="eh"></b><p id="et"></p><p class="exx hide" id="ex"></p>
 <details class="orig" id="orig"><summary>원 문제 전체 보기</summary><div id="origb"></div></details></div>
 </div>
 <div class="dock">
@@ -279,6 +281,7 @@ input[type=search]{width:100%;font-size:16px;padding:14px 16px;border-radius:14p
 </style>
 <section class="view" id="set">
 <div class="grp"><h3>동기화</h3><div id="syncbox"></div></div>
+<div class="grp"><h3>해설</h3><p>해설 파일(.json)을 불러오면 이 기기 브라우저에만 저장돼요. 공개 사이트·동기화 서버에는 올라가지 않아요.</p><div class="row2"><button class="mini" id="exLoad">해설 파일 불러오기</button><button class="mini" id="exClear">해설 지우기</button><input type="file" id="exFile" accept=".json,application/json" multiple hidden></div><p class="mut2" id="exStat" style="margin:6px 0 0"></p></div>
 <div class="grp"><h3>하루 목표</h3><p>이어서 풀기 한 번에 나오는 지문 수예요. 복습할 지문이 먼저 나오고, 나머지는 덜 푼 지문으로 채워요.</p><div class="chips" id="oGoal"><button data-v="50">50</button><button data-v="100">100</button><button data-v="150">150</button><button data-v="200">200</button></div></div>
 <div class="grp"><h3>복습 규칙</h3><p>틀리거나, 모름을 누르거나, 찍었다고 표시한 지문은 복습 대기열에 들어가요. 1일 뒤에 다시 나오고, 맞히면 3일 뒤에 한 번 더 나와요. 복습에서 연속 2번 맞히면 대기열에서 빠져요. 복습일 전에 미리 맞힌 건 횟수에 안 쳐요.</p></div>
 <div class="grp"><h3>시험 및 회차</h3><p>고른 회차의 지문만 출제돼요. 흐린 회차는 아직 정답표를 못 받아서 비어 있어요.</p><div id="examset"></div></div>
@@ -571,6 +574,26 @@ function reveal(it,cls,head,open){
   $("exp").className="exp "+cls;$("eh").textContent=head;
   $("et").textContent="출처 "+label(it)+" · 원 문제 정답 "+(CIRC[q.a-1]||q.a);
   $("origb").innerHTML=origHTML(it);$("orig").open=!!open;
+  const x=exFor(it),xe=$("ex");xe.classList.toggle("hide",!x);
+  xe.innerHTML=x?esc(x.t)+(x.s?`<small>해설 출처 ${esc(x.s)}</small>`:""):"";
+}
+/* 해설: 개인 기기 전용 (IndexedDB "hunbeop-ox-ex"). 공개 저장소·Supabase에 절대 안 올림.
+   파일 형식 {v:1, src:"출처", ex:{"지문id": "해설", "문제id": "문제 공통 해설"}} — 지문id 예 "국가2017-1①", 문제id 예 "국가2017-1" */
+let EXP={},EXSRC={};
+function exDB(){return new Promise((ok,no)=>{const r=indexedDB.open("hunbeop-ox-ex",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function exGet(){try{const db=await exDB();return await new Promise(ok=>{const g=db.transaction("kv").objectStore("kv").get("all");g.onsuccess=()=>ok(g.result||null);g.onerror=()=>ok(null)})}catch(e){return null}}
+async function exPut(v){const db=await exDB();return new Promise((ok,no)=>{const t=db.transaction("kv","readwrite");v==null?t.objectStore("kv").delete("all"):t.objectStore("kv").put(v,"all");t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+function exFor(it){const qid=it.id.slice(0,it.id.length-it.k.length);const t=EXP[it.id]||EXP[qid];return t?{t,s:EXSRC[it.id]||EXSRC[qid]||""}:null}
+function exStat(){const el=$("exStat");if(!el)return;const n=IT.filter(it=>exFor(it)).length;el.textContent=n?`해설 있는 지문 ${n.toLocaleString()}/${IT.length.toLocaleString()}개`:"불러온 해설 없음"}
+async function exImport(files){
+  let add=0;
+  for(const f of files){
+    try{const d=JSON.parse(await f.text());const ex=d&&d.ex;if(!ex||typeof ex!=="object")throw 0;
+      for(const [k,v] of Object.entries(ex)){if(typeof v!=="string"||!v.trim())continue;EXP[k]=v.trim();EXSRC[k]=String(d.src||f.name).slice(0,80);add++}
+    }catch(e){alert(f.name+": 해설 파일 형식이 아니에요")}
+  }
+  try{await exPut({EXP,EXSRC})}catch(e){alert("이 기기에 저장하지 못했어요")}
+  exStat();if(add)alert(`해설 ${add.toLocaleString()}개를 이 기기에 저장했어요`);
 }
 /* o: true(O) / false(X) / "m"(모름) */
 function answer(o,timeout=false){
@@ -687,7 +710,7 @@ function renderReview(reset=true){
 }
 /* 설정 */
 function renderSet(){
-  renderSync();const c=S.cfg;
+  renderSync();exStat();const c=S.cfg;
   $("examset").innerHTML=EX.map(e=>`<p style="margin:8px 0 6px;font-weight:600;color:var(--ink)">${e}</p><div class="yrs">`+YEARS.map(y=>{const a=avail[e+y];return `<label class="${a?"":"na"}"><input type="checkbox" data-ex="${e+y}" ${a&&exOn(e,y)?"checked":""} ${a?"":"disabled"}>${y}</label>`}).join("")+'</div>').join("");
   $("unitset").innerHTML=U.map((u,i)=>`<label style="grid-column:span 2"><input type="checkbox" data-u="${i}" ${c.units.includes(i)?"checked":""}>${esc(u)}</label>`).join("");
   ["fWrong","fStar","fRate","fCase"].forEach(k=>$(k).checked=!!c[k]);
@@ -713,6 +736,9 @@ $("bo").onclick=()=>answer(true);$("bx").onclick=()=>answer(false);$("bm").oncli
 $("guess").onclick=markGuess;
 $("dOk").querySelector(".flash").onclick=()=>{if(autoT){clearAuto();next()}};
 $("next").onclick=next;
+$("exLoad").onclick=()=>$("exFile").click();
+$("exFile").onchange=e=>{const fs=[...e.target.files];e.target.value="";if(fs.length)exImport(fs)};
+$("exClear").onclick=async()=>{if(!confirm("이 기기에 저장한 해설을 모두 지울까요? 풀이 기록은 그대로예요."))return;EXP={};EXSRC={};try{await exPut(null)}catch(e){}exStat()};
 $("qback").onclick=quitQuiz;
 $("mback").onclick=()=>show("exams");
 $("qstem").onclick=()=>$("qstem").classList.toggle("clip");
@@ -762,6 +788,7 @@ fetch("data.json").then(r=>r.json()).then(d=>{
   const yrs=EX.map(e=>e+" "+YEARS.filter(y=>avail[e+y]).join("·")).join(" / ");
   $("srcnote").textContent="전 지문 기출. 객관식 문항을 지문별 OX로 나눴고, OX 정답은 공식 정답표 기준이에요. 출제 당시 기준이라 이후 판례 변경이나 법 개정은 반영되지 않았어요. 수록: "+yrs+".";
   show("home");if(AK){setSy("busy","동기화 중");sync()}
+  exGet().then(v=>{if(v&&v.EXP){EXP=v.EXP;EXSRC=v.EXSRC||{}}exStat()});
 }).catch(()=>{$("hsub").textContent="문제 데이터를 불러오지 못했어요. 새로고침해 주세요."});
 }
 </script>
