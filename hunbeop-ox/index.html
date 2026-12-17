@@ -579,11 +579,12 @@ function reveal(it,cls,head,open){
 }
 /* 해설: 개인 기기 전용 (IndexedDB "hunbeop-ox-ex"). 공개 저장소·Supabase에 절대 안 올림.
    파일 형식 {v:1, src:"출처", ex:{"지문id": "해설", "문제id": "문제 공통 해설"}} — 지문id 예 "국가2017-1①", 문제id 예 "국가2017-1" */
-let EXP={},EXSRC={};
+let EXP={},EXSRC={},OWN={},OWNSRC="";
 function exDB(){return new Promise((ok,no)=>{const r=indexedDB.open("hunbeop-ox-ex",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 async function exGet(){try{const db=await exDB();return await new Promise(ok=>{const g=db.transaction("kv").objectStore("kv").get("all");g.onsuccess=()=>ok(g.result||null);g.onerror=()=>ok(null)})}catch(e){return null}}
 async function exPut(v){const db=await exDB();return new Promise((ok,no)=>{const t=db.transaction("kv","readwrite");v==null?t.objectStore("kv").delete("all"):t.objectStore("kv").put(v,"all");t.oncomplete=ok;t.onerror=()=>no(t.error)})}
-function exFor(it){const qid=it.id.slice(0,it.id.length-it.k.length);const t=EXP[it.id]||EXP[qid];return t?{t,s:EXSRC[it.id]||EXSRC[qid]||""}:null}
+/* 우선순위: 기기에 불러온 해설 > 직접 작성 공개 해설(ex-own.json, 조문·판례 근거) */
+function exFor(it){const qid=it.id.slice(0,it.id.length-it.k.length);const t=EXP[it.id]||EXP[qid];if(t)return {t,s:EXSRC[it.id]||EXSRC[qid]||""};const o=OWN[it.id]||OWN[qid];return o?{t:o,s:OWNSRC}:null}
 function exStat(){const el=$("exStat");if(!el)return;const n=IT.filter(it=>exFor(it)).length;el.textContent=n?`해설 있는 지문 ${n.toLocaleString()}/${IT.length.toLocaleString()}개`:"불러온 해설 없음"}
 async function exImport(files){
   let add=0;
@@ -789,6 +790,7 @@ fetch("data.json").then(r=>r.json()).then(d=>{
   $("srcnote").textContent="전 지문 기출. 객관식 문항을 지문별 OX로 나눴고, OX 정답은 공식 정답표 기준이에요. 출제 당시 기준이라 이후 판례 변경이나 법 개정은 반영되지 않았어요. 수록: "+yrs+".";
   show("home");if(AK){setSy("busy","동기화 중");sync()}
   exGet().then(v=>{if(v&&v.EXP){EXP=v.EXP;EXSRC=v.EXSRC||{}}exStat()});
+  fetch("ex-own.json").then(r=>r.ok?r.json():null).then(o=>{if(o&&o.ex){OWN=o.ex;OWNSRC=String(o.src||"")}exStat()}).catch(()=>{});
 }).catch(()=>{$("hsub").textContent="문제 데이터를 불러오지 못했어요. 새로고침해 주세요."});
 }
 </script>
